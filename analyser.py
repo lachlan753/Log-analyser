@@ -1,3 +1,4 @@
+THRESHOLD = 3
 counts = {
 
 }
@@ -10,4 +11,7 @@ with open("authenticator.log") as f:
             else:
                 counts[ip] = 1
 
-print(counts)
+
+for ip, count in counts.items():
+    if count >= THRESHOLD:
+        print (f"[ALERT] Possible brute force from {ip} ({count} failed attempts)")
